@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Break the Stone</title>
+
+<style>
+body{
+margin:0;
+background:#fff;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Arial,sans-serif;
+overflow:hidden;
+}
+
+#game{
+text-align:center;
+}
+
+#counter{
+font-size:24px;
+margin-bottom:20px;
+}
+
+#hammer{
+font-size:90px;
+cursor:pointer;
+display:inline-block;
+transform-origin:80% 80%;
+transition:transform .12s;
+user-select:none;
+}
+
+#stone{
+font-size:140px;
+margin-top:20px;
+transition:.15s;
+user-select:none;
+}
+
+.reward{
+font-size:40px;
+margin-top:25px;
+animation:pop .5s;
+}
+
+@keyframes pop{
+0%{transform:scale(.2);opacity:0;}
+100%{transform:scale(1);opacity:1;}
+}
+
+.crack1{filter:brightness(.95);}
+.crack2{filter:contrast(1.2);}
+.crack3{filter:contrast(1.4) brightness(.85);}
+.crack4{
+filter:contrast(1.7);
+transform:scale(.95);
+}
+</style>
+</head>
+
+<body>
+
+<div id="game">
+
+<div id="counter">Hits: 0 / 100</div>
+
+<div id="hammer">🔨</div>
+
+<div id="stone">🪨</div>
+
+<div id="reward"></div>
+
+</div>
+
+<script>
+
+const hammer=document.getElementById("hammer");
+const stone=document.getElementById("stone");
+const reward=document.getElementById("reward");
+const counter=document.getElementById("counter");
+
+let hits=0;
+const maxHits=100;
+
+const rewards=[
+"💎 Diamond",
+"🪙 Gold",
+"💚 Emerald",
+"❤️ Ruby",
+"🔮 Ancient Crystal",
+"👑 Crown",
+"🐉 Dragon Egg"
+];
+
+hammer.onclick=function(){
+
+if(hits>=maxHits)return;
+
+hits++;
+
+counter.innerHTML=`Hits: ${hits} / ${maxHits}`;
+
+hammer.style.transform="rotate(-45deg)";
+
+stone.style.transform="translateY(5px)";
+
+setTimeout(()=>{
+hammer.style.transform="rotate(0deg)";
+stone.style.transform="translateY(0)";
+},100);
+
+if(hits>25){
+stone.className="crack1";
+}
+
+if(hits>50){
+stone.className="crack2";
+}
+
+if(hits>75){
+stone.className="crack3";
+}
+
+if(hits>95){
+stone.className="crack4";
+}
+
+if(hits===maxHits){
+
+stone.innerHTML="💥";
+
+setTimeout(()=>{
+
+stone.innerHTML="";
+
+reward.innerHTML=`🎁 ${rewards[Math.floor(Math.random()*rewards.length)]}`;
+
+},500);
+
+}
+
+};
+
+</script>
+
+</body>
+</html>
